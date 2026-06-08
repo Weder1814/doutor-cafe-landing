@@ -1,0 +1,412 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doutor Café — O Agrônomo no seu Bolso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1a5c2a;
+  --verde-claro: #2d8a3e;
+  --verde-neon: #5dde74;
+  --creme: #f5f0e8;
+  --marrom: #3d2b1a;
+  --cinza: #7a8a7c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #fff; color: var(--marrom); overflow-x: hidden; }
+
+.hero {
+  background: linear-gradient(160deg, #0d3318 0%, #1a5c2a 50%, #0a1f0e 100%);
+  padding: 60px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(93,222,116,0.08) 60px, transparent 60px),
+    radial-gradient(circle at 90% 80%, rgba(93,222,116,0.06) 80px, transparent 80px),
+    radial-gradient(circle at 80% 10%, rgba(192,57,43,0.06) 40px, transparent 40px),
+    radial-gradient(circle at 20% 90%, rgba(192,57,43,0.05) 50px, transparent 50px);
+}
+.hero-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(93,222,116,0.15);
+  border: 1px solid rgba(93,222,116,0.3);
+  color: var(--verde-neon);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 8vw, 60px);
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero h1 span { color: var(--verde-neon); }
+.hero .sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero p {
+  color: rgba(255,255,255,0.75);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.btn-hero {
+  display: inline-block;
+  background: var(--verde-neon);
+  color: var(--verde);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 18px 48px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(93,222,116,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(93,222,116,0.5); }
+.hero-note { color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 12px; }
+
+.wave-down {
+  display: block;
+  background: #fff;
+  height: 50px;
+  clip-path: ellipse(55% 100% at 50% 100%);
+  margin-top: -2px;
+}
+
+.section { padding: 60px 24px; max-width: 700px; margin: 0 auto; }
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 6vw, 40px);
+  color: var(--marrom);
+  text-align: center;
+  margin-bottom: 48px;
+  line-height: 1.2;
+}
+
+.features { display: flex; flex-direction: column; gap: 16px; }
+.feature-card {
+  background: var(--creme);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: transform 0.2s;
+}
+.feature-card:hover { transform: translateY(-2px); }
+.feature-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.feature-info h3 { font-size: 17px; font-weight: 700; color: var(--marrom); margin-bottom: 6px; }
+.feature-info p { font-size: 14px; color: var(--cinza); line-height: 1.5; }
+
+.como { background: var(--creme); padding: 60px 24px; }
+.como-inner { max-width: 700px; margin: 0 auto; }
+.steps { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  position: relative;
+}
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 60px;
+  width: 2px;
+  height: calc(100% - 20px);
+  background: linear-gradient(to bottom, var(--verde-claro), transparent);
+  opacity: 0.3;
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: var(--marrom); }
+.step-info p { font-size: 14px; color: var(--cinza); line-height: 1.5; }
+
+.diferenciais { padding: 60px 24px; max-width: 700px; margin: 0 auto; }
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+.diff-item {
+  background: white;
+  border: 2px solid #e8f5e9;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+.diff-item .diff-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+.diff-item h4 { font-size: 14px; font-weight: 700; color: var(--marrom); margin-bottom: 4px; }
+.diff-item p { font-size: 12px; color: var(--cinza); line-height: 1.4; }
+
+.cta-final {
+  background: linear-gradient(160deg, #0d3318 0%, #1a5c2a 100%);
+  padding: 60px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(93,222,116,0.08) 100px, transparent 100px),
+    radial-gradient(circle at 80% 50%, rgba(93,222,116,0.06) 80px, transparent 80px);
+}
+.cta-final-inner { position: relative; z-index: 2; max-width: 500px; margin: 0 auto; }
+.cta-final h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 6vw, 40px);
+  color: white;
+  margin-bottom: 16px;
+}
+.cta-final h2 span { color: var(--verde-neon); }
+.cta-final p { color: rgba(255,255,255,0.65); font-size: 16px; margin-bottom: 36px; line-height: 1.6; }
+.btn-cta {
+  display: inline-block;
+  background: var(--verde-neon);
+  color: var(--verde);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 18px 48px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(93,222,116,0.4);
+  transition: transform 0.2s;
+}
+.btn-cta:hover { transform: translateY(-2px); }
+.cta-note { color: rgba(255,255,255,0.35); font-size: 12px; margin-top: 16px; }
+
+footer {
+  background: #0a1f0e;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+}
+footer span { color: var(--verde-neon); }
+
+.wave-up {
+  display: block;
+  background: var(--creme);
+  height: 50px;
+  clip-path: ellipse(55% 100% at 50% 0%);
+  margin-bottom: -2px;
+}
+.wave-up-white {
+  display: block;
+  background: white;
+  height: 50px;
+  clip-path: ellipse(55% 100% at 50% 0%);
+  margin-bottom: -2px;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Novo · Gratuito · Para Cafeicultores</div>
+    <h1>Doutor <span>Café</span></h1>
+    <p class="sub">O agrônomo no seu bolso</p>
+    <p>Fotografe a folha, identifique a doença em segundos e saiba exatamente o que fazer. Inteligência artificial especializada em cafeicultura brasileira.</p>
+    <a href="https://doutor-cafe-app.vercel.app" class="btn-hero">☕ Acessar o App Agora</a>
+    <p class="hero-note">✓ Gratuito &nbsp;·&nbsp; ✓ Sem instalar &nbsp;·&nbsp; ✓ Funciona no celular</p>
+  </div>
+</section>
+<div class="wave-down"></div>
+
+<section class="section">
+  <p class="section-label">O que o app faz</p>
+  <h2>Tudo que o produtor precisa numa só tela</h2>
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📷</div>
+      <div class="feature-info">
+        <h3>Diagnóstico por Foto ou Vídeo</h3>
+        <p>Fotografe a folha ou grave um vídeo mostrando vários ângulos. O app identifica a doença, praga ou deficiência em segundos com alta precisão.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌱</div>
+      <div class="feature-info">
+        <h3>Análise de Solo</h3>
+        <p>Fotografe o laudo de análise de solo. O app lê os valores, identifica deficiências e recomenda calagem e adubação NPK específica para café.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌤️</div>
+      <div class="feature-info">
+        <h3>Clima e Risco de Ferrugem</h3>
+        <p>Temperatura, umidade e chuva em tempo real com índice de risco calculado automaticamente. Saiba se hoje é dia de aplicar fungicida.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <div class="feature-info">
+        <h3>Calendário Fitossanitário</h3>
+        <p>Alertas mensais com as principais pragas e doenças do período e o que fazer agora. Nunca mais perca o momento certo do manejo.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📍</div>
+      <div class="feature-info">
+        <h3>Diagnóstico Regional</h3>
+        <p>O app detecta sua região pelo GPS e ajusta o diagnóstico para as doenças mais comuns do seu bioma — Mogiana, Cerrado, Sul de Minas e mais.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔊</div>
+      <div class="feature-info">
+        <h3>Resultado em Voz</h3>
+        <p>O app fala o diagnóstico e a recomendação em português. Ideal para o campo, sem precisar ler a tela com sol ou mãos ocupadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-up"></div>
+<section class="como">
+  <div class="como-inner">
+    <p class="section-label" style="text-align:center">Como funciona</p>
+    <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,40px);color:var(--marrom);margin-bottom:0">Simples como tirar uma foto</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <h3>Abra o app no celular</h3>
+          <p>Acessa pelo link, sem baixar nada. Funciona em qualquer celular com internet.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <h3>Fotografe a folha com problema</h3>
+          <p>Tire uma foto ou grave um vídeo mostrando os dois lados da folha.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <h3>Receba o diagnóstico</h3>
+          <p>Em segundos o app identifica a doença, o estágio e o nível de confiança.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-info">
+          <h3>Aplique o manejo correto</h3>
+          <p>A recomendação em linguagem simples diz exatamente o que comprar e aplicar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave-up-white"></div>
+
+<section class="diferenciais">
+  <p class="section-label" style="text-align:center">Por que o Doutor Café</p>
+  <h2>Especializado em café, feito para o produtor brasileiro</h2>
+  <div class="diff-grid">
+    <div class="diff-item">
+      <span class="diff-icon">🎯</span>
+      <h4>32 Diagnósticos</h4>
+      <p>Doenças fúngicas, bacterianas, pragas e deficiências nutricionais</p>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">🗺️</span>
+      <h4>10 Regiões</h4>
+      <p>Diagnóstico ajustado para cada bioma cafeeiro do Brasil</p>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">🎥</span>
+      <h4>Análise por Vídeo</h4>
+      <p>Mais preciso — analisa 4 ângulos diferentes da mesma planta</p>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">📤</span>
+      <h4>Compartilha no WhatsApp</h4>
+      <p>Envie o diagnóstico para o agrônomo com um toque</p>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">🧪</span>
+      <h4>Lê o Laudo de Solo</h4>
+      <p>Fotografa o laudo e recebe recomendação de NPK e calagem</p>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">📱</span>
+      <h4>Sem Instalar</h4>
+      <p>Funciona direto no navegador do celular, sem baixar nada</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <h2>Cuide melhor da sua lavoura <span>agora</span></h2>
+    <p>Acesse gratuitamente pelo celular. Sem cadastro, sem instalar. É só abrir e fotografar.</p>
+    <a href="https://doutor-cafe-app.vercel.app" class="btn-cta">☕ Acessar o Doutor Café</a>
+    <p class="cta-note">doutor-cafe-app.vercel.app</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Doutor Café</span> · O Agrônomo no seu Bolso · Desenvolvido para o cafeicultor brasileiro</p>
+</footer>
+
+</body>
+</html>
